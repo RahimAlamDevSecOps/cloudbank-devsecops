@@ -80,3 +80,148 @@ Implementation, testing, deployment, and documentation will be added progressive
 ## Disclaimer
 
 This is an educational portfolio project. It is not intended for processing real banking transactions or storing real financial information.
+
+## Troubleshooting and Resolutions
+
+This section documents the setup issues encountered during the CloudBank DevSecOps project and the steps taken to resolve them.
+
+### 1. Maven Installation Using Winget Failed
+
+**Issue:**
+
+While installing Apache Maven using Windows Package Manager, the following command was executed:
+
+```bash
+winget install --id Apache.Maven -e
+```
+
+**Error:**
+
+```text
+No package found matching input criteria.
+```
+
+**Root Cause:**
+
+Winget could not locate a package matching the specified package ID.
+
+**Resolution:**
+
+Apache Maven was downloaded manually from the official Apache Maven website and extracted on the Windows machine.
+
+Maven installation directory:
+
+```text
+C:\apache-maven-3.10.3-bin\apache-maven-3.10.3
+```
+
+The following environment variables were configured:
+
+- `MAVEN_HOME`: `C:\apache-maven-3.10.3-bin\apache-maven-3.10.3`
+- `Path`: `%MAVEN_HOME%\bin`
+
+After restarting VS Code, Maven was verified successfully using:
+
+```bash
+mvn -version
+```
+
+**Result:** Maven 3.10.3 was successfully installed and configured with Java 21.
+
+### 2. Maven Command Not Recognized
+
+**Issue:**
+
+Initially, executing the following command in PowerShell:
+
+```powershell
+mvn -version
+```
+
+returned:
+
+```text
+mvn : The term 'mvn' is not recognized as the name of a cmdlet.
+```
+
+**Root Cause:**
+
+Maven was not installed or its `bin` directory was not available through the Windows PATH environment variable.
+
+**Resolution:**
+
+Installed Apache Maven and configured `MAVEN_HOME` and the system `Path` variable as described in Issue 1.
+
+**Result:** The Maven command became available in the VS Code terminal and Git Bash.
+
+### 3. Maven POM XML Parsing Error
+
+**Issue:**
+
+While validating the Maven project using:
+
+```bash
+mvn validate
+```
+
+Maven returned:
+
+```text
+Non-parseable POM
+processing instruction can not have PITarget with reserved xml name
+```
+
+**Root Cause:**
+
+An extra blank line was present before the XML declaration in `pom.xml`.
+
+XML requires the XML declaration to appear at the beginning of the document.
+
+**Resolution:**
+
+Removed the extra blank line before:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+```
+
+Saved the file and executed:
+
+```bash
+mvn validate
+```
+
+**Result:** Maven successfully validated the project and returned `BUILD SUCCESS`.
+
+### 4. Java and Maven Environment Verification
+
+The development environment was verified using the following commands:
+
+```bash
+java -version
+javac -version
+mvn -version
+```
+
+**Verified Environment:**
+
+| Component | Version |
+|---|---|
+| Operating System | Windows 11 |
+| Java JDK | 21.0.12.1 LTS |
+| Java Compiler | 21.0.12.1 |
+| Apache Maven | 3.10.3 |
+| Build Tool | Maven |
+
+### Troubleshooting Approach
+
+For each issue encountered during implementation, the following troubleshooting approach is followed:
+
+1. Identify and capture the error message.
+2. Investigate the root cause.
+3. Apply the appropriate corrective action.
+4. Execute the relevant validation command.
+5. Verify that the issue is resolved.
+6. Document the error, root cause, resolution, and result.
+
+*Note: This troubleshooting log will be updated as additional components of the CloudBank DevSecOps project are implemented.*
